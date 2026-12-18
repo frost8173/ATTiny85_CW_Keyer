@@ -224,11 +224,19 @@ void yackinit (void)
 	SETBIT (OUTDDR,OUTPIN);    
 	SETBIT (STDDR,STPIN);
 	
-	// Raise internal pullups for all inputs
+	// Raise internal pullups for dit and dah inputs
 	SETBIT (KEYPORT,DITPIN);  
 	SETBIT (KEYPORT,DAHPIN);
+
+#ifdef POTSPEED
+	// Clear internal pullup for command input. Either use a potentiometer
+	// on the command pin, or use an external pullup
+	CLEARBIT (BTNPORT,BTNPIN);
+#else	
+	// Raise internal pullup on the command pin
 	SETBIT (BTNPORT,BTNPIN);
-	
+#endif
+
 	magval = eeprom_read_byte(&magic); // Retrieve magic value
 	
 	if (magval == MAGPAT) // Is memory valid

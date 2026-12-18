@@ -112,7 +112,7 @@
 // The pin carries three kinds of voltage (reference = Vcc, so all values are ratiometric):
 //   command button pressed        pin at GND           ADC < POTADCBTN        -> ignored
 //   potentiometer connected       POTADCMIN..POTADCMAX                        -> speed
-//   nothing connected             pin at Vcc (pull-up) ADC >= POTADCNONE      -> ignored
+//   nothing connected             pin at Vcc (external pull-up) ADC >= POTADCNONE      -> ignored
 // While a potentiometer is connected it overrules every other speed setting (EEPROM,
 // reset command, command button + paddle). Without potentiometer nothing changes.
 //
@@ -128,7 +128,7 @@
 #define     POTHYST         3       // Reading must change by this many ADC counts to be accepted
 #define     POTWPMMIN       15      // Speed at lowest potentiometer position
 #define     POTWPMMAX       45      // Speed at highest potentiometer position
-#define     POTADCMIN       614     // ADC reading at lowest position  (0.60 * Vcc)
+#define     POTADCMIN       654     // ADC reading at lowest position  (0.64 * Vcc)
 #define     POTADCMAX       972     // ADC reading at highest position (0.95 * Vcc)
 #define     POTADCBTN       511     // Below this: command button (or transient), ignore
 #define     POTADCNONE      1000    // This or higher: no potentiometer connected, ignore

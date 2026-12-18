@@ -64,9 +64,9 @@
 
 // Some texts in Flash used by the application
 const char  txok[] PROGMEM 		= "R";
-const char  vers[] PROGMEM		= "V0.88";
+const char  vers[] PROGMEM		= "0R88"; // Use R as decimal point
 const char  prgx[] PROGMEM 		= "#"; // # decodes to prosign SK with no intercharacter gap
-const char  imok[] PROGMEM		= "OK";
+const char  imok[] PROGMEM		= "OK"; // Start-up message
 
 void pitch(void)
 /*! 
