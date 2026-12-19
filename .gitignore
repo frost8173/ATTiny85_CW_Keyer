@@ -1,0 +1,8 @@
+.DS_Store
+.dep/
+*.o
+*.elf
+*.lss
+*.lst
+*.map
+*.sym
